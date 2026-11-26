@@ -433,7 +433,11 @@ export function BudgetForm({ budget, onChange }: BudgetFormProps) {
                   type="date"
                   value={budget.date}
                   onChange={(e) =>
-                    onChange((prev) => ({ ...prev, date: e.target.value }))
+                    onChange((prev) => ({
+                      ...prev,
+                      date: e.target.value,
+                      isDateManual: true,
+                    }))
                   }
                   className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-base text-slate-900 focus:border-[#1E293B] focus:bg-white focus:outline-none"
                 />

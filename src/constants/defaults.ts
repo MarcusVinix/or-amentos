@@ -43,6 +43,7 @@ export function createEmptyBudget(): BudgetData {
     id: generateId(),
     title: '',
     date: todayISO(),
+    isDateManual: false,
     clientName: '',
     validity: '',
     notes: '',

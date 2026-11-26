@@ -1,5 +1,6 @@
 import type { BudgetData, CompanyInfo } from '../types/budget';
 import { DEFAULT_COMPANY } from '../constants/defaults';
+import { todayISO } from './format';
 
 const DRAFT_KEY = 'bmo_budget_draft_v1';
 const COMPANY_KEY = 'bmo_company_info_v1';
@@ -10,7 +11,11 @@ export function loadDraft(): BudgetData | null {
   try {
     const raw = localStorage.getItem(DRAFT_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as BudgetData;
+    const parsed = JSON.parse(raw) as BudgetData;
+    if (!parsed.isDateManual) {
+      parsed.date = todayISO();
+    }
+    return parsed;
   } catch {
     return null;
   }
@@ -34,6 +39,8 @@ export function loadCompanyInfo(): CompanyInfo {
       cnpj: parsed.cnpj || DEFAULT_COMPANY.cnpj,
       phone: parsed.phone || DEFAULT_COMPANY.phone,
       logoUrl: parsed.logoUrl || DEFAULT_COMPANY.logoUrl,
+      city: parsed.city || '',
+      signatureUrl: parsed.signatureUrl || '',
     };
   } catch {
     return DEFAULT_COMPANY;

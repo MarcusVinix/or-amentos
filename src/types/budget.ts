@@ -10,6 +10,7 @@ export interface BudgetData {
   id: string;
   title: string;
   date: string; // YYYY-MM-DD
+  isDateManual?: boolean;
   clientName: string;
   validity: string;
   notes: string;
@@ -24,6 +25,8 @@ export interface CompanyInfo {
   cnpj: string;
   phone: string;
   logoUrl: string;
+  city?: string;
+  signatureUrl?: string;
 }
 
 export interface LayoutOption {

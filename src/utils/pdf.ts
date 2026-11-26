@@ -3,7 +3,7 @@ import { jsPDF } from 'jspdf';
 import type { BudgetData, CompanyInfo } from '../types/budget';
 import { buildPdfFilename, computeBudgetTotals, formatCurrency } from './format';
 
-async function renderElementToPdf(element: HTMLElement): Promise<jsPDF> {
+export async function renderElementToPdf(element: HTMLElement): Promise<jsPDF> {
   // Aguarda fontes e imagens carregarem antes da captura
   if (document.fonts && document.fonts.ready) {
     await document.fonts.ready;
